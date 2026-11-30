@@ -79,7 +79,7 @@ The repository is organised by the project milestones:
 │       └── 03-backup-exposure-review-*.png
 │
 ├── Report/
-│   └── Penetration_Testing_Report.docx
+│   └── NetworkWalks_Week4_Penetration_Test_Report_Filled.docx
 │
 └── README.md
 ```
