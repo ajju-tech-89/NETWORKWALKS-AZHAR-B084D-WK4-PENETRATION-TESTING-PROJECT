@@ -185,11 +185,13 @@ NetworkWalks-Week4-Penetration-Testing/
 │   │   ├── 04-PDF-2-report.png
 │   │   └── 05-decrypt-PDF-3.png
 │   │
-│   └── M3/
-│       └── [M3 backup-exposure review files]
-│
-├── Report/
-│   └── NetworkWalks_Week4_Penetration_Test_Report_Filled.docx
+│   ├── M3/
+│   │   ├──01-backup-exposure-review
+│   │   ├──02-backup-exposure-review
+│   │   └──03-backup-exposure-review
+│   │
+│   ├── Report/
+│       └── NetworkWalks_Week4_Penetration_Test_Report_Filled.docx
 │
 └── README.md
 ```
