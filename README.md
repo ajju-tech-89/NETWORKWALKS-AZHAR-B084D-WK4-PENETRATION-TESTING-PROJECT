@@ -1,60 +1,172 @@
-# NetworkWalks -- Week 4 Penetration Testing
+# 🛡️ NetworkWalks Week 4 --- Penetration Testing
 
-A practical web application penetration-testing exercise documenting
-reconnaissance, authentication testing, password-protected PDF analysis,
-exposed backup discovery, and database backup review for the **Mediroza
-General Hospital** training target.
+A hands-on **penetration testing and vulnerability assessment** project
+completed as part of the NetworkWalks cybersecurity training programme.
+This repository documents the workflow followed to assess the **Mediroza
+Hospital training environment**, from initial reconnaissance and
+authentication testing to document-password analysis, backup discovery,
+and final reporting.
 
-> **Training and authorization notice:** This repository documents work
-> completed as part of the NetworkWalks Week 4 exercise. Testing must
-> remain within the target and activities explicitly authorized by the
-> exercise. Do not reuse these techniques against systems without
-> written permission.
+> **Project note:** This is an educational assessment write-up based on
+> the NetworkWalks Week 4 exercise. It is not a claim of a production
+> security engagement. Testing must only be performed within the
+> explicitly authorised training scope.
 
-## Project Overview
+------------------------------------------------------------------------
 
-The repository is organised by the project milestones:
+## 📌 Project Overview
 
   -----------------------------------------------------------------------
-  Milestone               Focus                   Evidence location
-  ----------------------- ----------------------- -----------------------
-  **M1 -- Initial         Reconnaissance,         `Evidence/M1/`
-  Access**                login-page inspection,  
-                          SQL injection testing,  
-                          login bypass            
-                          observation, and        
-                          retrieval of the        
-                          exercise PDF reports.   
+  Field                               Details
+  ----------------------------------- -----------------------------------
+  Project                             NetworkWalks --- Week 4
 
-  **M2 -- Data            Password recovery       `Evidence/M2/`
-  Extraction**            attempts against the    
-                          retrieved PDF reports,  
-                          including use of        
-                          different wordlists and 
-                          PDF decryption.         
+  Project type                        Penetration Testing & Vulnerability
+                                      Assessment
 
-  **M3 -- Deep            Review of exposed       `Evidence/M3/`
-  Reconnaissance**        backup-related          
-                          resources and           
-                          supporting evidence     
-                          gathered during the     
-                          exercise.               
+  Training target                     Mediroza Hospital
 
-  **M4 -- Reporting**     Consolidated            `Report/`
-                          penetration-testing     
-                          report, findings, risk  
-                          ratings, evidence       
-                          references, and         
-                          remediation             
-                          recommendations.        
+  Target URL                          `https://medirozahospital.com`
+
+  Assessment approach                 Black-box web application
+                                      assessment
+
+  Environment                         Kali Linux
+
+  Main focus                          Reconnaissance, authentication
+                                      security, exposed resources, PDF
+                                      password recovery, metadata review,
+                                      and SQL backup analysis
+
+  Final deliverable                   Professional penetration testing
+                                      report
   -----------------------------------------------------------------------
 
-**Training target:** `https://medirozahospital.com`
+## 🎯 Objectives
 
-## Repository Structure
+-   Perform domain and DNS reconnaissance to understand the target's
+    externally visible information.
+-   Review HTTP responses and identify basic web-security observations.
+-   Examine the patient portal's login workflow and test input handling.
+-   Assess whether authentication controls can be bypassed through SQL
+    injection.
+-   Identify accessible legacy paths and resources exposed through the
+    web server.
+-   Recover passwords for the exercise-provided PDF reports using the
+    supplied password-analysis tools and wordlists.
+-   Decrypt an authorised PDF working copy and inspect its metadata.
+-   Locate and review the exercise SQL backup and document the security
+    impact.
+-   Prepare a structured report containing findings, risk ratings, and
+    remediation recommendations.
+
+## 🧪 Assessment Workflow
+
+### M1 --- Initial Access & Reconnaissance
+
+The first milestone focused on collecting information about the target
+and reviewing the web application's exposed functionality.
+
+**Activities performed:** - Domain registration lookup using WHOIS. -
+DNS and name-resolution checks using `nslookup` and `dig`. - HTTP header
+and response review using `curl`. - WAF fingerprinting checks using
+`wafw00f`. - Patient portal and login-page inspection. - SQL injection
+testing against the login workflow. - Observation of the reported
+authentication bypass using an SQL injection test input. -
+Identification and retrieval of the exercise-provided PDF reports.
+
+**Security topics:** Information gathering, DNS reconnaissance, HTTP
+analysis, SQL injection, and authentication bypass.
+
+### M2 --- PDF Password Recovery & Data Extraction
+
+The second milestone focused on assessing the password protection
+applied to the retrieved exercise PDF reports.
+
+**Activities performed:** - Tested the PDF files with the NetworkWalks
+Password Cracker. - Used the NetworkWalks Hash Calculator to support
+password/hash analysis. - Tried the available wordlist and added
+alternative wordlists when the initial list did not produce a match. -
+Used John the Ripper and its graphical interface, Johnny, for additional
+password-recovery attempts. - Used `qpdf` to create an unlocked working
+copy of an authorised PDF after recovering its password.
+
+**Security topics:** Password strength, dictionary-based password
+auditing, wordlist selection, and PDF document encryption.
+
+### M3 --- Deep Reconnaissance & Backup Analysis
+
+The third milestone focused on following information discovered during
+earlier stages and reviewing the exposed backup-related resources.
+
+**Activities performed:** - Inspected the unlocked PDF's metadata using
+ExifTool. - Reviewed the metadata clue referring to the legacy `/old/`
+location. - Followed up on the `/old/` path identified during
+reconnaissance. - Located the exercise SQL backup file exposed through
+that directory. - Downloaded and inspected the SQL backup for the Week 4
+exercise objectives. - Reviewed the relevant database structure and
+training data.
+
+**Security topics:** Metadata disclosure, directory listing, legacy-file
+exposure, database backup exposure, and sensitive information handling.
+
+### M4 --- Penetration Testing Report
+
+The final milestone consolidates the assessment into a professional
+report.
+
+The report is organised around the required sections:
+
+1.  Executive Summary
+2.  Scope and Methodology
+3.  Findings and Proof of Exploitation
+4.  Risk Rating
+5.  Recommendations and Remediation
+
+The report should distinguish confirmed findings from observations that
+still require validation. Risk ratings should be based on demonstrated
+impact and supporting evidence.
+
+## 🛠️ Tools & Technologies
+
+  -----------------------------------------------------------------------
+  Tool                                Purpose
+  ----------------------------------- -----------------------------------
+  WHOIS                               Domain registration information
+
+  `nslookup`                          DNS lookup and name resolution
+
+  `dig`                               DNS record queries
+
+  `curl`                              HTTP requests, response headers,
+                                      and resource review
+
+  `wafw00f`                           Web Application Firewall
+                                      fingerprinting
+
+  NetworkWalks Password Cracker       Password-recovery testing for
+                                      exercise PDF files
+
+  NetworkWalks Hash Calculator        Hash and password-analysis support
+
+  John the Ripper                     Password auditing using wordlists
+
+  Johnny                              Graphical interface for John the
+                                      Ripper
+
+  `qpdf`                              Decrypting an authorised PDF
+                                      working copy
+
+  ExifTool                            Reading document metadata
+
+  Kali Linux                          Assessment environment
+  -----------------------------------------------------------------------
+
+## 📁 Repository Structure
 
 ``` text
-.
+NetworkWalks-Week4-Penetration-Testing/
+│
 ├── Evidence/
 │   ├── M1/
 │   │   ├── 01-whois.png
@@ -62,7 +174,7 @@ The repository is organised by the project milestones:
 │   │   ├── 03-HTTP_Headers.png
 │   │   ├── 04-Patient login page available.png
 │   │   ├── 05-try to login.png
-│   │   ├── 06- Test SQL injection.png
+│   │   ├── 06-Test SQL injection.png
 │   │   ├── 07-Bypass the login.png
 │   │   └── 08-ALL_Reports.png
 │   │
@@ -74,9 +186,7 @@ The repository is organised by the project milestones:
 │   │   └── 05-decrypt-PDF-3.png
 │   │
 │   └── M3/
-│       ├── 01-backup-exposure-review-*.png
-│       ├── 02-backup-exposure-review-*.png
-│       └── 03-backup-exposure-review-*.png
+│       └── [M3 backup-exposure review files]
 │
 ├── Report/
 │   └── NetworkWalks_Week4_Penetration_Test_Report_Filled.docx
@@ -84,116 +194,141 @@ The repository is organised by the project milestones:
 └── README.md
 ```
 
-> **Note:** The M3 screenshot filenames are shortened in the supplied
-> folder screenshot, so the three entries above use a wildcard. Replace
-> these with the exact filenames in your repository if you want the tree
-> to be fully literal. The report filename shown is a suggested name;
-> use the actual filename you place in `Report/`.
+> Replace the report placeholder with the exact DOCX filename you add to
+> `Report/`. The evidence folder is shown to explain the
+> working-directory organisation; this README does not embed or display
+> screenshots.
 
-## Activities and Tools
+## 📊 Key Security Findings
 
-### M1 -- Initial Access
+The following security issues were investigated or reported during the
+exercise. Confirm each finding against the final report and collected
+test results before treating it as a validated vulnerability.
 
-Activities documented in the M1 evidence folder:
+  -----------------------------------------------------------------------
+  \#                      Finding                 Description
+  ----------------------- ----------------------- -----------------------
+  1                       SQL Injection ---       The login workflow
+                          Authentication Bypass   reportedly accepted an
+                                                  SQL injection test
+                                                  input that bypassed the
+                                                  normal authentication
+                                                  flow.
 
--   Domain and registration reconnaissance using **WHOIS**.
--   DNS and name-resolution checks using **dig** and **nslookup**.
--   HTTP response/header inspection using **curl**.
--   Web application and login-page inspection.
--   SQL injection testing against the exercise login form.
--   Observation and evidence capture of the reported login bypass.
--   Identification and retrieval of the exercise PDF reports.
+  2                       Exposed Legacy          The `/old/` location
+                          Directory               was found during the
+                                                  exercise and reportedly
+                                                  exposed a directory
+                                                  listing.
 
-Tools used or reported for this milestone:
+  3                       Publicly Accessible SQL A database backup file
+                          Backup                  was reportedly
+                                                  accessible from the
+                                                  exposed legacy
+                                                  directory.
 
--   `whois`
--   `dig`
--   `nslookup`
--   `curl`
--   `wafw00f` (WAF identification)
+  4                       Weak / Recoverable PDF  Password-recovery
+                          Passwords               attempts against the
+                                                  exercise PDF reports
+                                                  were successful using
+                                                  password-cracking tools
+                                                  and alternative
+                                                  wordlists.
 
-### M2 -- Data Extraction and PDF Password Recovery
+  5                       Sensitive PDF Metadata  Metadata from an
+                                                  unlocked PDF reportedly
+                                                  contained internal
+                                                  information that helped
+                                                  identify the legacy
+                                                  backup location.
+  -----------------------------------------------------------------------
 
-Activities documented in the M2 evidence folder:
+**Severity:** Final severity levels should be taken from the completed
+assessment report. The impact of an exposed database backup depends on
+the data it contains and whether that data is sensitive; do not assign a
+severity without validating the impact.
 
--   Password recovery attempts against the exercise PDF reports.
--   Use of the NetworkWalks Password Cracker.
--   Use of the NetworkWalks Hash Calculator:
-    <https://networkwalks.com/hash-calculator/>
--   Additional wordlists when the initial wordlist did not recover a
-    password.
--   Use of **John the Ripper** and its graphical interface, **Johnny**.
--   Decryption of an authorised PDF working copy using **qpdf**.
+## 🛠️ Remediation Priorities
 
-Password recovery results should be recorded per PDF in the final
-report. Do not publish recovered passwords in this README or commit
-password lists containing credentials.
+### Immediate
 
-### M3 -- Deep Reconnaissance and Backup Review
+-   Remove database backups and other sensitive files from publicly
+    accessible web directories.
+-   Disable directory listing on web-server directories.
+-   Review server access logs for unauthorised access to exposed files.
+-   Assess and rotate credentials or secrets if they were present in an
+    exposed backup.
 
-Activities reported for this milestone:
+### High Priority
 
--   Review of the PDF metadata after decryption, using **ExifTool**.
--   Follow-up of the `/old/` path identified during the exercise.
--   Review of the exposed directory and the SQL backup artefact.
--   Inspection of the SQL backup for the exercise objectives.
+-   Fix SQL injection using parameterised queries or prepared
+    statements.
+-   Enforce server-side authentication and authorisation checks.
+-   Ensure users can access only the records they are permitted to view.
+-   Use strong, unique encryption passwords for sensitive documents and
+    protect their distribution.
 
-Keep database evidence minimal and redact personal, patient, credential,
-or otherwise sensitive values from screenshots and documentation.
+### Hardening
 
-### M4 -- Penetration Testing Report
+-   Remove internal comments, paths, and unnecessary metadata from
+    documents before release.
+-   Store backups outside the public web root and restrict access to
+    authorised administrators.
+-   Apply secure backup retention, access monitoring, and encryption
+    practices.
+-   Retest the affected areas after remediation.
 
-The final report is stored in `Report/`. It should contain:
+## 📚 Key Learnings
 
-1.  Executive Summary
-2.  Scope and Methodology
-3.  Findings and Proof of Exploitation
-4.  Risk Rating
-5.  Recommendations and Remediation
+-   Reconnaissance provides useful context for later stages of a
+    security assessment.
+-   DNS and HTTP observations help build an understanding of a web
+    application's external exposure.
+-   Authentication and authorisation are different security controls and
+    both require testing.
+-   SQL injection can undermine login controls when applications
+    construct database queries unsafely.
+-   Legacy directories and publicly accessible backups can expose
+    sensitive information.
+-   PDF password protection should be evaluated using appropriate
+    password-strength practices.
+-   Document metadata can unintentionally disclose internal information.
+-   A professional penetration-testing report must connect each finding
+    to evidence, impact, risk, and practical remediation.
 
-Attach or reference evidence for each finding. Clearly distinguish
-confirmed findings from observations that have not yet been validated.
+## 🔗 References
 
-## Key Security Topics Observed
+-   [NetworkWalks](https://networkwalks.com/)
+-   [NetworkWalks Hash
+    Calculator](https://networkwalks.com/hash-calculator/)
+-   [NetworkWalks Password
+    Cracker](https://networkwalks.com/password-cracker/)
+-   [OWASP Web Security Testing
+    Guide](https://owasp.org/www-project-web-security-testing-guide/)
+-   [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+-   [John the Ripper](https://www.openwall.com/john/)
+-   [qpdf Documentation](https://qpdf.readthedocs.io/)
+-   [ExifTool Documentation](https://exiftool.org/)
 
-The exercise covers security topics including:
+## ⚖️ Ethical Considerations
 
--   **SQL Injection (SQLi):** unsafe handling of user input in an
-    authentication workflow; the reported login bypass should be
-    supported by request/response evidence.
--   **Sensitive Directory Exposure / Directory Listing:** an exposed
-    `/old/` path and backup file, as reported during the exercise.
--   **Weak or Recoverable PDF Passwords:** password recovery against the
-    exercise PDF files using wordlists and password-cracking tools.
--   **Sensitive Metadata Disclosure:** internal information present in
-    document metadata.
--   **Exposed Database Backup:** a database backup accessible through a
-    web-exposed location.
+This project is documented for educational purposes as part of the
+NetworkWalks Week 4 training exercise. All testing must remain within
+the scope and rules of the authorised exercise.
 
-Severity must be assigned in the report based on demonstrated impact and
-evidence, not merely on the presence of a tool output or endpoint.
+Do not use the techniques described here to access, test, or exploit
+systems without explicit written permission from the system owner.
 
-## Evidence and Reporting Guidelines
+## ⚠️ Disclaimer
 
--   Keep screenshots in the milestone folder where they belong.
--   Use descriptive filenames and preserve the original evidence.
--   Include the relevant evidence filename or evidence ID in each report
-    finding.
--   Record tool versions, commands, dates, HTTP status codes, and
-    relevant output where available.
--   Redact passwords, tokens, personal data, patient information, and
-    sensitive database values.
--   Do not commit recovered passwords, private keys, real credentials,
-    or unredacted sensitive records.
--   Do not claim a vulnerability is confirmed unless the evidence
-    demonstrates it.
--   Keep the report in `Report/` and update this README if the report
-    filename changes.
+This repository is a learning and assessment record. It does not
+represent an independent audit or a production penetration test.
+Findings are based on the exercise work and must be supported by the
+final report and its evidence. Sensitive patient, staff, credential, and
+other confidential information should not be published in this
+repository.
 
-## Disclaimer
+------------------------------------------------------------------------
 
-This repository is intended for educational documentation of the
-NetworkWalks Week 4 exercise. The target and activities must be treated
-as authorised training scope only. No claim is made that the findings
-apply to any production environment beyond the evidence collected during
-the exercise.
+**NetworkWalks Week 4 --- Penetration Testing & Vulnerability
+Assessment**
